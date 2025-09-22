@@ -1,0 +1,38 @@
+doctype html
+html
+  head
+    title デザイン画デモ
+    link(rel="stylesheet" href="/css/style.css")
+    script.
+      window.bodyImage = "#{body}";
+    script.
+      window.partsData = !{JSON.stringify({ collar: collars, sleeve: sleeves, bottom: bottoms })};
+
+  body
+    h1 デザイン画作成支援アプリ(デモ版)
+
+    .layout
+      .canvasWrap
+        canvas#designCanvas(width="400" height="600")
+
+      // サムネイル表示エリア（タブの左）
+      .partsArea
+        // 表示されるカテゴリタイトル
+        h2#partsTitle 衿
+        // サムネイル行（カテゴリ切替で内容が差し替わる）
+        .parts-row#partsRow
+          // 初期表示用に collars を出力（JSでも切替可）
+          each img in collars
+            img.part(src=img onclick=`addPart("${img}")`)
+
+      // 右端の縦タブ
+      .verticalTabs
+        button.tab(data-cat="collar" aria-pressed="true") 衿
+        button.tab(data-cat="sleeve") 袖
+        button.tab(data-cat="bottom") ボトムス
+
+        // 作成画像を保存するボタン（flex の margin-top: auto で下に張り付く）
+        button.save-btn#saveImageBtn(type="button" aria-disabled="true") ダウン　ロード
+
+
+    script(src="/js/main.js")
