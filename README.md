@@ -8,7 +8,7 @@
 ---
 
 ## URL
-🔗 [https://YOUR_GITHUB_USERNAME.github.io/design_drawing/](https://meikobiastop.github.io/design_drawing/)  
+🔗[design drawing](https://meikobiastop.github.io/design_drawing/)
 ※ GitHub Pagesで公開中（静的サイト）
 
 ---
